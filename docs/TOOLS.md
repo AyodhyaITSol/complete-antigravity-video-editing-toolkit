@@ -11,6 +11,7 @@
 | EffectCraft | `effectcraft-cli render --out out.mp4 --start 0 --end 2`, `effectcraft-cli render-frame --time 1 --out f.png` |
 | lemo-opuscar / anidoodle / mg-styles | use `$AVT_CHROME` (exported as PLAYWRIGHT_CHROME / MG_CHROME) |
 | motionmaxxing | `node runtime/repos/motionmaxxing/scripts/render.mjs film/index.html out.mp4`; lint for slop |
+| make-the-film (agent skill) | Docs only, nothing to install or run. For a short film / motion piece made end to end, read `runtime/repos/make-the-film/skills/make-the-film/SKILL.md` (57-line five-step workflow: find what happens, proof the biggest doubt, workprint with synced sound, look/name/change, deliver verified) and `TOOLING.md` beside it (GPU notes, ffmpeg decode/loudness/contact-sheet checks). Example briefs: `examples/prompts.md`. Check: `python3 runtime/repos/make-the-film/.github/scripts/check_skill.py` |
 | pixelfx | `cd runtime/repos/pixelfx && node tools/list.mjs fire && node tools/render.mjs fire/torch --sheet` |
 | librosa beats | `python tools/beats.py music.wav --out src/data/beats.json` |
 | Captions | `python tools/captions.py script.json work/voice work/segs.json --out src/data/captions.json` |

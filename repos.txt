@@ -10,6 +10,7 @@ motionmaxxing | https://github.com/Tejashmakwana/motionmaxxing | core | Apache-2
 video-shotcraft | https://github.com/Vincentwei1021/video-shotcraft | core | Apache-2.0 | Product promo skill for Remotion, 124 shot recipe cards
 pixelfx | https://github.com/patch-gg/pixelfx | core | MIT | 244 pixel-art VFX as small JS pieces, sprite-sheet export
 remotion-skills | https://github.com/remotion-dev/skills | core | Remotion licence | Official Remotion agent skills (captions, render, three ...)
+make-the-film | https://github.com/JamesDimachkie/make-the-film | core | Apache-2.0 | Agent skill: 57-line five-step workflow for short films/motion pieces from a one-line brief, from-scratch renderers + synced sound
 effectcraft | https://github.com/storytold/effectcraft | core | MIT OR Apache-2.0 | Rust motion graphics/compositing app source (setup downloads the prebuilt release)
 lemo-opuscar | https://github.com/lemomo-ai/lemo-opuscar | styles | Code MIT; docs CC BY-NC 4.0; demo films CC BY 4.0 | 99 film styles in code (prompt + demo film each)
 mg-styles-15 | https://github.com/Vincentwei1021/mg-styles-15 | styles | MIT | 15 motion-graphics styles with prompts, source and films

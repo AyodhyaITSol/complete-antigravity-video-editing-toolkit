@@ -16,6 +16,7 @@ GitHub / the project on 14 Dec 2026 - always re-check the upstream LICENSE befor
 | pixelfx | https://github.com/patch-gg/pixelfx | MIT | |
 | remotion-dev/skills | https://github.com/remotion-dev/skills | see repo / Remotion licence | GitHub reports no SPDX licence |
 | EffectCraft | https://github.com/storytold/effectcraft | MIT OR Apache-2.0 (GitHub shows Apache-2.0) | prebuilt release v0.26.0 downloaded |
+| make-the-film | https://github.com/JamesDimachkie/make-the-film | Apache-2.0 | core group; Markdown-only agent skill (skills/make-the-film/SKILL.md + TOOLING.md) |
 | Lemo Opuscar | https://github.com/lemomo-ai/lemo-opuscar | Mixed: code MIT; docs/STYLE.md CC BY-NC 4.0; demo films CC BY 4.0 | Films you make with it are yours (commercial OK per its README); do not resell/redistribute the docs |
 | mg-styles-15 | https://github.com/Vincentwei1021/mg-styles-15 | MIT | fonts not included (own licences) |
 | opus-motion-library | https://github.com/GovinduSasanka/opus-motion-library | MIT | |

@@ -98,6 +98,7 @@ All URLs verified on GitHub on 14 Dec 2026. Licences in [THIRD_PARTY.md](THIRD_P
 | motion-design-skill | https://github.com/LottieFiles/motion-design-skill | Timing/easing principles |
 | pixelfx | https://github.com/patch-gg/pixelfx | 244 pixel-art VFX |
 | Remotion skills | https://github.com/remotion-dev/skills | Official Remotion agent skills |
+| make-the-film | https://github.com/JamesDimachkie/make-the-film | Agent skill: five-step workflow for short films made end to end (Apache-2.0) |
 | EffectCraft | https://github.com/storytold/effectcraft | Rust compositing/effects (prebuilt release) |
 | openshorts | https://github.com/mutonby/openshorts | AI long-video -> shorts (OpusClip alternative, active) |
 | AI-Youtube-Shorts-Generator | https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator | OpusClip-style shorts generator (active) |
