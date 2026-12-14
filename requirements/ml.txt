@@ -1,0 +1,5 @@
+# torch + WhisperX word alignment (setup.sh adds the CPU wheel index on Linux without NVIDIA)
+torch
+torchaudio
+whisperx>=3.4
+nltk

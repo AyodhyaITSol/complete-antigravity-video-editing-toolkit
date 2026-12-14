@@ -1,0 +1,27 @@
+{
+  "name": "avt-remotion-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts SelfTest out/selftest.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/lottie": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "@react-three/fiber": "^9.8.2",
+    "lottie-web": "^5.13.0",
+    "remotion": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.0"
+  }
+}

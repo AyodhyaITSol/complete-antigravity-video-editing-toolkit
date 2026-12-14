@@ -1,0 +1,24 @@
+# name | git url | group | licence | what it is
+# Every URL was checked on GitHub on 14 Dec 2026 (exists, not archived). Licences as reported by GitHub / the repo README.
+# Groups: core = motion skills/engines, styles = style libraries, clip = long-video-to-shorts tools, gpu = Blender / heavy AI video.
+reanimate | https://github.com/NiazMorshed2007/reanimate | core | MIT | Claude Code skill: rebuild a reference animation in code, compare frame by frame
+motion-design-skill | https://github.com/LottieFiles/motion-design-skill | core | MIT | Agent skill: timing, easing, choreography principles
+huashu-art-motion | https://github.com/alchaincyf/huashu-art-motion | core | MIT | 35+ art styles + 9 explainer grammars, HTML/JS engine (Playwright)
+anidoodle | https://github.com/alexgreensh/anidoodle | core | Apache-2.0 | Hand-drawn doodle animation skill + engine, code-composed music
+cinetic | https://github.com/Leonxlnx/cinetic | core | MIT | Cinematic launch films in Remotion, director method, QA scripts
+motionmaxxing | https://github.com/Tejashmakwana/motionmaxxing | core | Apache-2.0 | Anti-"AI slop" motion design gates + HTML runtime + lint
+video-shotcraft | https://github.com/Vincentwei1021/video-shotcraft | core | Apache-2.0 | Product promo skill for Remotion, 124 shot recipe cards
+pixelfx | https://github.com/patch-gg/pixelfx | core | MIT | 244 pixel-art VFX as small JS pieces, sprite-sheet export
+remotion-skills | https://github.com/remotion-dev/skills | core | Remotion licence | Official Remotion agent skills (captions, render, three ...)
+effectcraft | https://github.com/storytold/effectcraft | core | MIT OR Apache-2.0 | Rust motion graphics/compositing app source (setup downloads the prebuilt release)
+lemo-opuscar | https://github.com/lemomo-ai/lemo-opuscar | styles | Code MIT; docs CC BY-NC 4.0; demo films CC BY 4.0 | 99 film styles in code (prompt + demo film each)
+mg-styles-15 | https://github.com/Vincentwei1021/mg-styles-15 | styles | MIT | 15 motion-graphics styles with prompts, source and films
+opus-motion-library | https://github.com/GovinduSasanka/opus-motion-library | styles | MIT | 615+ reusable motion graphics components
+animation-styles | https://github.com/deenukhan/animation-styles | styles | MIT | 39 animation styles drawn in code with Remotion (Claude Code skill)
+remotion-captions-themes | https://github.com/vshukla7/remotion-captions-themes | styles | MIT | Themeable word-level animated captions for Remotion
+openshorts | https://github.com/mutonby/openshorts | clip | MIT | Open-source AI clip generator: long video -> 9:16 shorts
+ai-youtube-shorts-generator | https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator | clip | MIT | Open-source OpusClip-style shorts generator (formerly SamurAIGPT/...)
+clipsai | https://github.com/ClipsAI/clipsai | clip | MIT | Python library: transcript-based clip finding + speaker-aware resize (last commit Jan 2024)
+blender-skills | https://github.com/arjun988/blender-skills | gpu | MIT | 94 Blender skills for Cursor / Claude Code / Codex
+mcp-for-blender | https://github.com/ahujasid/mcp-for-blender | gpu | GPL-3.0 | MCP server to drive Blender from an LLM (formerly blender-mcp)
+f5-tts | https://github.com/SWivid/F5-TTS | gpu | MIT (code) | F5-TTS, the base of IndicF5

@@ -1,0 +1,4 @@
+[
+ {"tts": "नमस्ते दोस्तों, यह वीडियो टूलकिट का टेस्ट है।", "show": "नमस्ते दोस्तों! Video Toolkit test", "pace": 1.1, "pause": 500, "role": "hook"},
+ {"tts": "वीडियो को सेव करो और फ़ॉलो करो।", "show": "Save करो + Follow करो", "pace": 1.08, "pause": 0, "role": "cta"}
+]

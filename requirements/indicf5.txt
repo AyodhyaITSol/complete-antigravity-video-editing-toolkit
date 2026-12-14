@@ -1,0 +1,5 @@
+# IndicF5 (AI4Bharat) - installed into its own venv by scripts/install_indicf5.sh
+git+https://github.com/ai4bharat/IndicF5.git
+soundfile
+numpy
+huggingface_hub

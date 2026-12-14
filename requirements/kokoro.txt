@@ -1,0 +1,2 @@
+# Kokoro-82M (Apache-2.0) local TTS, has Hindi voices (hf_alpha, hf_beta, hm_omega, hm_psi)
+kokoro>=0.9.4

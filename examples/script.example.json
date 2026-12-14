@@ -1,0 +1,9 @@
+[
+ {"tts": "हर बार वही gradient, वही floating shapes? रुको।", "show": "Har baar wahi gradient? Ruko.", "pace": 1.1, "pause": 290, "role": "hook"},
+ {"tts": "ये रहे तीन free tools जो आपकी reel को अलग बना देंगे।", "show": "3 FREE tools = alag reel", "pace": 1.1, "pause": 250, "role": "body"},
+ {"tts": "पहला, Manim. Python से graph और diagrams animate करो।", "show": "1. Manim — Python animation", "pace": 1.1, "pause": 250, "role": "body"},
+ {"tts": "दूसरा, Remotion. React code से पूरा video render।", "show": "2. Remotion — React se video", "pace": 1.1, "pause": 250, "role": "body"},
+ {"tts": "और तीसरा, सबसे खतरनाक।", "show": "3. Sabse khatarnak…", "pace": 1.08, "pause": 250, "role": "punch"},
+ {"tts": "EffectCraft. तीन सौ आठ effects, बिल्कुल free.", "show": "EffectCraft — 308 effects", "pace": 1.1, "pause": 500, "role": "outro"},
+ {"tts": "Save करो, और follow करो, ऐसे ही tools के लिए।", "show": "SAVE + FOLLOW @yourhandle", "pace": 1.1, "pause": 0, "role": "cta"}
+]

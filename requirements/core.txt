@@ -1,0 +1,14 @@
+# Core Python packages (CPU friendly). Installed by setup.sh into $AVT_HOME/venv with uv.
+numpy
+scipy
+soundfile
+librosa>=0.10
+faster-whisper>=1.1
+manim>=0.19
+edge-tts>=7.0
+yt-dlp
+requests
+playwright
+pillow
+jiwer
+huggingface_hub
