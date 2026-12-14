@@ -2,9 +2,10 @@
 name: Video toolkit
 description: >-
   Use this when making any reel, short, video, thumbnail or poster for a client
-  on the shared box (Remotion/Three.js/SVG/Lottie animation, lemo-opuscar and
-  other style libraries, Sarvam Hindi voice, music mix, Whisper check,
-  agy/Gemini images) — paths, keys, tool list, audio recipe and quality rules.
+  on the shared box (Remotion/Three.js/SVG/Lottie animation, lemo-opuscar,
+  make-the-film and other style libraries, Sarvam Hindi voice, music mix,
+  Whisper check, agy/Gemini images) — paths, keys, tool list, audio recipe and
+  quality rules.
 ---
 # Video toolkit (shared box)
 
@@ -22,6 +23,7 @@ All bots share one box, so these tools, models and keys are already usable. Neve
 ## Named tools and style libraries (all installed)
 - Style libraries in `/workspace/anim-tools/repos`: **lemo-opuscar** (99 film styles in 15 categories, each with STYLE.md prompt + code demo; MY-STYLES.md for custom styles), **mg-styles-15** (15 motion-graphics styles with source), **huashu-art-motion** (36 art styles), **anidoodle** (doodles, 32 styles), **pixelfx** (244 pixel-art effects: fire, blast, magic, sparkle), **video-shotcraft** (150 product-promo shots in Remotion), **cinetic** (cinematic launch films, 192 motion pieces).
 - Engine + quality: Remotion with official **remotion-skills** guide (`repos/remotion-skills`), **reanimate** (rebuild motion from a reference frame by frame), **motionmaxxing** (catches cheap "AI slop" look), **motion-design-skill** (timing/easing rules), **EffectCraft** (308 effects, `/workspace/anim-tools/bin`), **Manim** (diagrams/graphs, Hindi text works).
+- Film workflow: **make-the-film** (`/workspace/anim-tools/repos/make-the-film/skills/make-the-film/SKILL.md` + `TOOLING.md`, Apache-2.0) — 5-step loop for short films from a one-line brief: lock "this happens, so that happens", test the riskiest shot first, build a low-res workprint with synced sound, inspect first/last frame + every join + small text, then verify the final file (clean decode, exact duration, A/V sync, loudness/peak). Use it for custom code renderers (NumPy/Pillow/Cairo, ffmpeg) and code-made score on one clock. Its "no frameworks" advice is the skill's opinion, not our rule — Remotion stays fine. Heavy GLSL/volumetric shots are slow here (no GPU).
 - 3D (Node template `/workspace/anim-tools/node`): Three.js + React Three Fiber + drei, **three.quarks** particles, **react-postprocessing** (bloom, blur, vignette), **React Three Rapier** physics, **Tweakpane** live sliders.
 - Small animations: **Lottie** for icons and stickers.
 - Audio/text: faster-whisper + WhisperX (word-timed captions, pronunciation check), librosa + pydub (beat cuts, audio edits), **Openverse** (api.openverse.org) for copyright-free music/images (check each licence).
