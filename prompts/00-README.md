@@ -17,6 +17,5 @@ Grok Bot opened in this repo (other agents that read AGENTS.md should also work,
 | 10-qa-verification.md | Final QA before delivery |
 | 11-hindi-voiceover.md | Hindi voiceover only (any engine) |
 | 12-setup-new-computer.md | Set the kit up on a new machine |
-| 13-true-story-reel.md | Fact-checked story reel: fact sheet, script gate, locked voice, review, final QA |
 
 Every prompt carries the style-uniqueness rule and the house audio recipe (docs/AUDIO.md).

@@ -20,8 +20,3 @@
 | Film grain | `python tools/grain.py public/img` |
 | Openverse music/SFX | `curl "https://api.openverse.org/v1/audio/?q=flute&license_type=commercial&page_size=5"` |
 | Contact sheet QA | `ffmpeg -i out.mp4 -vf "fps=1,scale=270:-1,tile=6x3" -frames:v 1 sheet.png` |
-| Story gate | `python tools/script_gate.py story.json` (facts, script, shots; `--strict` fails on warnings); `python tools/story_to_script.py story.json --out script.json` |
-| Sound on words | `python tools/events_to_timeline.py work/captions.json events.json --out work/timeline.json --frames-out work/events_frames.json` |
-| Review frames | `python tools/contact_sheet.py out.mp4 --out sheet.png` (`--every 1`, or `--shots shots.json` for 3 frames per shot) |
-| Final delivery check | `python tools/final_qa.py final.mp4 [--duration 40]` (decode, streams, size, loudness, true peak, black/frozen frames) |
-| Environment check | `python3 scripts/check_env.py` (read-only, works before setup.sh) |

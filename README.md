@@ -64,14 +64,6 @@ Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `; the
 | `docs/` | `AUDIO.md`, `GPU.md`, `AGY.md`, `STYLES.md`, `TOOLS.md`, `WINDOWS.md` |
 | `skills/video-toolkit/SKILL.md` | The original agent skill this kit was built from (paths there refer to the original shared Linux box) |
 | `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` | Instructions an agent reads automatically (all three point to `AGENTS.md`; no Claude plan is needed) |
-| `docs/WORKFLOW.md`, `docs/STORY-AND-FACTS.md` | Facts -> script -> locked voice -> build -> review -> final QA loop, and how to write a fact-checked story + shot list |
-| `docs/CODE-DRAWN-CARTOON.md` | Optional Python -> SVG cartoon route, what we tested, why no third-party code is included |
-| `prompts/13-true-story-reel.md` | One prompt that runs the whole fact-checked story loop |
-| `scripts/check_env.py` | Read-only "is this machine ready?" check (PASS/WARN/FAIL with fixes) |
-| `tools/script_gate.py`, `tools/story_to_script.py` | Check a `story.json` (facts, script, shots) before any voice is made; turn it into `script.json` |
-| `tools/events_to_timeline.py` | Pin SFX and picture hits to spoken words (and frames) instead of guessed seconds |
-| `tools/contact_sheet.py`, `tools/final_qa.py` | Labelled frames to review, and a delivery check on the final mp4 (decode, size, loudness, peak, black/frozen frames) |
-| `templates/story.example.json` | Story file format example |
 | `THIRD_PARTY.md` | Every upstream project, URL and licence |
 
 Everything installs under `runtime/` (or `$AVT_HOME`): `venv/`, `venv-indicf5/`, `node/`, `remotion-starter/`, `repos/`, `effectcraft/`, `bin/`, `logs/`, `selftest/`. Delete `runtime/` to uninstall.
@@ -151,13 +143,3 @@ Details: [docs/AUDIO.md](docs/AUDIO.md), [docs/TOOLS.md](docs/TOOLS.md), prompts
 ## Licence
 
 Our own files: MIT ([LICENSE](LICENSE)). Upstream projects keep their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)); note Remotion's company licence and Lemo Opuscar's CC BY-NC docs.
-
----
-
-## Credits / inspired by
-
-The fact-first story workflow, script gate, locked-voice + word-anchored events idea, review loop and delivery QA (`docs/WORKFLOW.md`, `docs/STORY-AND-FACTS.md`, `tools/script_gate.py`, `tools/events_to_timeline.py`, `tools/contact_sheet.py`, `tools/final_qa.py`, `scripts/check_env.py`) were inspired by a shared "Animated Reels with code" guide and project bundle (code-drawn cartoon shorts). It carries no licence file, so none of its code, art, voice model or text is included here: everything in this repository was re-written from the ideas. See `docs/CODE-DRAWN-CARTOON.md`.
-
-## Verified status of the newest additions
-
-Run and passing on a CPU-only Linux machine driven by Grok Bot: `scripts/check_env.py`, `tools/script_gate.py`, `tools/story_to_script.py`, `tools/events_to_timeline.py`, `tools/contact_sheet.py`, `tools/final_qa.py`. Antigravity (`agy`) was checked reading `AGENTS.md` and running two of them; the whole story-to-video loop under `agy` is "should work, not tested". Details: `docs/WORKFLOW.md`.
