@@ -4,7 +4,7 @@ A full **code-first video production kit** for reels, shorts and long videos: Re
 the best open-source motion/style libraries (incl. **Lemo Opuscar - 99 film styles**), Hindi/Indic voice
 (Sarvam Bulbul, **AI4Bharat IndicF5**, Kokoro, edge-tts), a house audio mix, Whisper pronunciation checks,
 long-video-to-shorts auto-clipping, a GPU test with GPU tools, and a ready-to-paste **prompt library**
-for AI agents (Antigravity `agy`, Claude Code, Cursor, Codex).
+for AI agents (Google Antigravity `agy` or Grok Bot; no paid Claude plan needed).
 
 One command sets everything up on a new computer and finishes with a self-test that renders a tiny video.
 
@@ -27,7 +27,7 @@ source runtime/env.sh         # every new terminal
 Windows: use WSL2 (Ubuntu) - run `setup.ps1` in PowerShell, it installs WSL if needed and runs `setup.sh` inside it. See [docs/WINDOWS.md](docs/WINDOWS.md).
 
 ### Let an AI agent do the setup
-Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `), Claude Code, Cursor or Codex, opened in the cloned folder:
+Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `; the free plan works with a weekly limit, Google AI Pro refreshes every 5 hours) or Grok Bot, opened in the cloned folder:
 
 > Read AGENTS.md and README.md. Run ./setup.sh (add --all if gpu_check finds a GPU). If any step fails,
 > read runtime/logs/*.log, fix the cause, and re-run (setup is idempotent). Finish when
@@ -42,7 +42,7 @@ Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `), Cl
 3. टर्मिनल में `./setup.sh` चलाएँ। यह एक ही बार में सारे टूल, लाइब्रेरी और स्टाइल रिपॉज़िटरी इंस्टॉल करेगा और आख़िर में एक छोटा टेस्ट वीडियो बनाकर हर टूल का PASS/FAIL दिखाएगा।
 4. GPU है तो `./setup.sh --all` चलाएँ। GPU की जाँच अलग से `scripts/gpu_check.sh` से कर सकते हैं।
 5. Windows पर PowerShell में `setup.ps1` चलाएँ (यह WSL2 में सेटअप करता है)।
-6. वीडियो बनाने के लिए `prompts/` फ़ोल्डर से सही प्रॉम्प्ट कॉपी करके अपने AI एजेंट (agy, Claude Code, Cursor, Codex) को दें।
+6. वीडियो बनाने के लिए `prompts/` फ़ोल्डर से सही प्रॉम्प्ट कॉपी करके अपने AI एजेंट (Antigravity `agy` या Grok Bot) को दें। इसके लिए किसी paid Claude plan की ज़रूरत नहीं है।
 7. नियम: हर वीडियो का लुक अलग हो, संगीत सिर्फ़ अपना या कॉपीराइट-फ़्री हो, और किसी की आवाज़ उसकी अनुमति के बिना क्लोन न करें। हिंदी आवाज़ का उच्चारण हर बार Whisper से जाँचें।
 
 ---
@@ -63,7 +63,15 @@ Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `), Cl
 | `prompts/` | Agent prompt library for whole workflows |
 | `docs/` | `AUDIO.md`, `GPU.md`, `AGY.md`, `STYLES.md`, `TOOLS.md`, `WINDOWS.md` |
 | `skills/video-toolkit/SKILL.md` | The original agent skill this kit was built from (paths there refer to the original shared Linux box) |
-| `AGENTS.md` / `CLAUDE.md` | Instructions any coding agent reads automatically |
+| `AGENTS.md` / `GEMINI.md` / `CLAUDE.md` | Instructions an agent reads automatically (all three point to `AGENTS.md`; no Claude plan is needed) |
+| `docs/WORKFLOW.md`, `docs/STORY-AND-FACTS.md` | Facts -> script -> locked voice -> build -> review -> final QA loop, and how to write a fact-checked story + shot list |
+| `docs/CODE-DRAWN-CARTOON.md` | Optional Python -> SVG cartoon route, what we tested, why no third-party code is included |
+| `prompts/13-true-story-reel.md` | One prompt that runs the whole fact-checked story loop |
+| `scripts/check_env.py` | Read-only "is this machine ready?" check (PASS/WARN/FAIL with fixes) |
+| `tools/script_gate.py`, `tools/story_to_script.py` | Check a `story.json` (facts, script, shots) before any voice is made; turn it into `script.json` |
+| `tools/events_to_timeline.py` | Pin SFX and picture hits to spoken words (and frames) instead of guessed seconds |
+| `tools/contact_sheet.py`, `tools/final_qa.py` | Labelled frames to review, and a delivery check on the final mp4 (decode, size, loudness, peak, black/frozen frames) |
+| `templates/story.example.json` | Story file format example |
 | `THIRD_PARTY.md` | Every upstream project, URL and licence |
 
 Everything installs under `runtime/` (or `$AVT_HOME`): `venv/`, `venv-indicf5/`, `node/`, `remotion-starter/`, `repos/`, `effectcraft/`, `bin/`, `logs/`, `selftest/`. Delete `runtime/` to uninstall.
@@ -143,3 +151,13 @@ Details: [docs/AUDIO.md](docs/AUDIO.md), [docs/TOOLS.md](docs/TOOLS.md), prompts
 ## Licence
 
 Our own files: MIT ([LICENSE](LICENSE)). Upstream projects keep their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)); note Remotion's company licence and Lemo Opuscar's CC BY-NC docs.
+
+---
+
+## Credits / inspired by
+
+The fact-first story workflow, script gate, locked-voice + word-anchored events idea, review loop and delivery QA (`docs/WORKFLOW.md`, `docs/STORY-AND-FACTS.md`, `tools/script_gate.py`, `tools/events_to_timeline.py`, `tools/contact_sheet.py`, `tools/final_qa.py`, `scripts/check_env.py`) were inspired by a shared "Animated Reels with code" guide and project bundle (code-drawn cartoon shorts). It carries no licence file, so none of its code, art, voice model or text is included here: everything in this repository was re-written from the ideas. See `docs/CODE-DRAWN-CARTOON.md`.
+
+## Verified status of the newest additions
+
+Run and passing on a CPU-only Linux machine driven by Grok Bot: `scripts/check_env.py`, `tools/script_gate.py`, `tools/story_to_script.py`, `tools/events_to_timeline.py`, `tools/contact_sheet.py`, `tools/final_qa.py`. Antigravity (`agy`) was checked reading `AGENTS.md` and running two of them; the whole story-to-video loop under `agy` is "should work, not tested". Details: `docs/WORKFLOW.md`.

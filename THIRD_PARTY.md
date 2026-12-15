@@ -53,3 +53,8 @@ GitHub / the project on 14 Dec 2026 - always re-check the upstream LICENSE befor
 | Sarvam AI Bulbul | https://www.sarvam.ai (API) | commercial API, your own account |
 | Antigravity CLI (agy) | https://antigravity.google | Google terms; not redistributed |
 | Openverse | https://openverse.org | per-item CC licence |
+
+## Inspiration (nothing copied)
+| Project | Licence | Note |
+|---|---|---|
+| "Animated Reels with code" guide + code-drawn cartoon bundle (shared privately via a public Drive link) | no licence file found | Ideas only (fact-first story workflow, voice lock, word-anchored events, review loop, delivery QA), re-written from scratch. No code, art, text, voice model or film from it is in this repo. Its Kokoro voice model is Apache-2.0 upstream and can be downloaded from the Kokoro project if you want it: not vendored here. |

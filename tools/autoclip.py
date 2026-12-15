@@ -5,7 +5,7 @@
      questions/exclamations, numbers and your --keywords (hook words)
   3. ffmpeg cut + 9:16 centre crop (or --pad for blurred background) + per-clip .srt
 Usage: python tools/autoclip.py long.mp4 --out clips/ --n 5 --min 20 --max 55 --lang hi --keywords "राम,secret,free"
-For smarter picks: run it, then give clips/transcript.json to agy/Claude and ask it to choose the best
+For smarter picks: run it, then give clips/transcript.json to agy/Grok Bot and ask it to choose the best
 moments (prompts/06-long-video-to-shorts.md). Full AI tools: repos/openshorts, repos/ai-youtube-shorts-generator.
 Only clip videos you own or have rights to."""
 import argparse, json, os, re, subprocess
