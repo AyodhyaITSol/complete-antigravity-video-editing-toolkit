@@ -19,3 +19,7 @@ Grok Bot opened in this repo (other agents that read AGENTS.md should also work,
 | 12-setup-new-computer.md | Set the kit up on a new machine |
 
 Every prompt carries the style-uniqueness rule and the house audio recipe (docs/AUDIO.md).
+
+Rules for every prompt:
+- **Reference links:** if the user gives a YouTube or Instagram link as a reference, download it first with `python tools/fetch_reference.py "<URL>"` (YouTube via yt-dlp, Instagram via Instaloader with yt-dlp fallback; saved in `references/`) and watch/analyse it (contact sheet, frames, transcript) before writing the script. The reference is for study only: remake it as an original with a new script and a new look; never reuse its footage, voice, music or exact wording.
+- **Final output:** save every final video/file in the `output/` folder (repo root), e.g. `output/<project-name>.mp4`.

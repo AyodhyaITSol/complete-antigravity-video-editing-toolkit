@@ -42,6 +42,7 @@ GitHub / the project on 14 Dec 2026 - always re-check the upstream LICENSE befor
 | edge-tts | https://github.com/rany2/edge-tts | see its LICENSE (GitHub reports NOASSERTION; GPL/LGPL-3.0 per repo); uses Microsoft's online service |
 | IndicF5 | https://github.com/AI4Bharat/IndicF5, model https://huggingface.co/ai4bharat/IndicF5 | model card: MIT; model is gated (accept terms on HF) |
 | yt-dlp | https://github.com/yt-dlp/yt-dlp | Unlicense |
+| Instaloader | https://github.com/instaloader/instaloader | MIT |
 | three.js | https://github.com/mrdoob/three.js | MIT |
 | three.quarks | https://github.com/Alchemist0823/three.quarks | MIT |
 | react-three-fiber / drei / postprocessing / rapier | https://github.com/pmndrs | MIT (rapier3d-compat Apache-2.0) |

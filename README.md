@@ -44,6 +44,7 @@ Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `; the
 5. Windows पर PowerShell में `setup.ps1` चलाएँ (यह WSL2 में सेटअप करता है)।
 6. वीडियो बनाने के लिए `prompts/` फ़ोल्डर से सही प्रॉम्प्ट कॉपी करके अपने AI एजेंट (Antigravity `agy` या Grok Bot) को दें। इसके लिए किसी paid Claude plan की ज़रूरत नहीं है।
 7. नियम: हर वीडियो का लुक अलग हो, संगीत सिर्फ़ अपना या कॉपीराइट-फ़्री हो, और किसी की आवाज़ उसकी अनुमति के बिना क्लोन न करें। हिंदी आवाज़ का उच्चारण हर बार Whisper से जाँचें।
+8. हर final output `output/` फ़ोल्डर में ही रखें। Prompt में YouTube या Instagram का reference link हो तो पहले `python tools/fetch_reference.py "<URL>"` से उसे डाउनलोड करके देखें; reference सिर्फ़ पढ़ने/समझने के लिए है, उसे original की तरह नए script और नए look से बनाएँ।
 
 ---
 
@@ -58,7 +59,9 @@ Paste this into Antigravity (`agy -p "..." --dangerously-skip-permissions `; the
 | `scripts/install_indicf5.sh` | IndicF5 in its own venv (+ Hugging Face gating notes) |
 | `scripts/self_test.sh` | Renders a tiny test video and prints PASS / FAIL / SKIP per tool |
 | `scripts/clone_repos.sh` + `repos.txt` | Clones the upstream open-source repos (not vendored) |
-| `tools/` | Our pipeline scripts: `voice_sarvam.py`, `voice_edge.py`, `voice_kokoro.py`, `indicf5_tts.py`, `assemble.py`, `timeline.py`, `mix.py`, `whisper_check.py`, `captions.py`, `beats.py`, `grain.py`, `autoclip.py` |
+| `tools/` | Our pipeline scripts: `voice_sarvam.py`, `voice_edge.py`, `voice_kokoro.py`, `indicf5_tts.py`, `assemble.py`, `timeline.py`, `mix.py`, `whisper_check.py`, `captions.py`, `beats.py`, `grain.py`, `autoclip.py`, `fetch_reference.py` |
+| `output/` | Every final output (final video, thumbnail, poster, delivered files). Contents are git-ignored; only `.gitkeep` is committed |
+| `references/` | Downloaded reference videos for study (created on demand, git-ignored) |
 | `templates/` | Remotion starter (9:16) and the three.js/R3F package template |
 | `prompts/` | Agent prompt library for whole workflows |
 | `docs/` | `AUDIO.md`, `GPU.md`, `AGY.md`, `STYLES.md`, `TOOLS.md`, `WINDOWS.md` |
@@ -71,7 +74,7 @@ Everything installs under `runtime/` (or `$AVT_HOME`): `venv/`, `venv-indicf5/`,
 ## What setup.sh installs
 
 - **System**: git, curl, ffmpeg, cairo/pango (Manim), Noto Devanagari fonts, espeak-ng, Node.js 22 (if < 20), [uv](https://github.com/astral-sh/uv) (it fetches Python 3.12 itself).
-- **Python venv**: Manim, faster-whisper, WhisperX + torch (CPU wheels unless NVIDIA), librosa, edge-tts, Kokoro, yt-dlp, Playwright, jiwer.
+- **Python venv**: Manim, faster-whisper, WhisperX + torch (CPU wheels unless NVIDIA), librosa, edge-tts, Kokoro, yt-dlp, Instaloader, Playwright, jiwer.
 - **Node**: three, three.quarks, @react-three/fiber, drei, postprocessing, rapier, tweakpane; a Remotion 4 starter + Remotion's headless Chrome.
 - **EffectCraft** 0.26.0 prebuilt release (Linux x86_64/aarch64, macOS CLI).
 - **Repos** (groups `core,styles,clip` by default; `gpu` with `--all`): see the table below.
@@ -107,7 +110,7 @@ All URLs verified on GitHub on 14 Dec 2026. Licences in [THIRD_PARTY.md](THIRD_P
 | mcp-for-blender (gpu) | https://github.com/ahujasid/mcp-for-blender | Blender MCP (GPL-3.0) |
 | F5-TTS (gpu) | https://github.com/SWivid/F5-TTS | Base model code of IndicF5 |
 
-Python/npm packages: Remotion, Manim, faster-whisper, WhisperX, librosa, Kokoro, edge-tts, IndicF5, three.js ecosystem, yt-dlp - links in THIRD_PARTY.md.
+Python/npm packages: Remotion, Manim, faster-whisper, WhisperX, librosa, Kokoro, edge-tts, IndicF5, three.js ecosystem, yt-dlp, Instaloader - links in THIRD_PARTY.md.
 
 ## The pipeline (short)
 
@@ -121,10 +124,29 @@ python tools/timeline.py $P/segs.json --out $P/timeline.json
 python tools/mix.py --voice $P/voice.wav --timeline $P/timeline.json --out $P/mix.wav
 python tools/captions.py script.json $P/voice $P/segs.json --out <remotion-project>/src/data/captions.json
 # build the visuals in a NEW Remotion project with its own look, render, then:
-ffmpeg -i render.mp4 -i $P/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+mkdir -p output
+ffmpeg -i render.mp4 -i $P/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest output/myreel.mp4
 ```
 
 Details: [docs/AUDIO.md](docs/AUDIO.md), [docs/TOOLS.md](docs/TOOLS.md), prompts in [prompts/](prompts/).
+
+## Reference links (YouTube / Instagram)
+
+When a prompt gives a YouTube or Instagram link as a reference, download it and watch/analyse it before writing the script:
+
+```bash
+source runtime/env.sh
+python tools/fetch_reference.py "https://www.youtube.com/shorts/<ID>"        # YouTube: yt-dlp
+python tools/fetch_reference.py "https://www.instagram.com/reel/<CODE>/"     # Instagram: Instaloader (yt-dlp fallback)
+instaloader -- -Dg7RiYWiY5_                                                  # Instaloader directly: single reel by shortcode
+```
+
+`tools/fetch_reference.py` detects YouTube vs Instagram, saves into `references/<platform>-<id>/` and, with ffmpeg, also writes `audio.wav` (for a faster-whisper transcript), `frames/` (one frame per second) and a contact sheet `frames.jpg`. It prints every saved path.
+
+- Public posts download anonymously. Instagram may ask for a login, rate-limit, or restrict a post to certain audiences; then retry with `--login <your-instagram-username>` (create your own session once with `instaloader --login <your-instagram-username>`), or pass `--cookies <cookies.txt>`.
+- YouTube sometimes answers "Sign in to confirm you're not a bot"; retry, or pass `--cookies <cookies.txt>` exported from your own browser.
+- Session files and cookies are git-ignored. Never commit or share them, and never put passwords in the repo.
+- References are for study only: remake them as originals (new script, new look, our tools). Never reuse their footage or audio.
 
 ## House rules (baked into the prompts)
 
@@ -135,6 +157,8 @@ Details: [docs/AUDIO.md](docs/AUDIO.md), [docs/TOOLS.md](docs/TOOLS.md), prompts
 5. Voice cloning (IndicF5 / F5 / XTTS) only with your own voice or the speaker's consent.
 6. Reference reels: recreate as an original (new script, our tools). Never re-upload someone else's video.
 7. Keys only in `.env`, never in code or commits.
+8. **Every final output goes into `output/`** (repo root), e.g. `output/<project-name>.mp4`.
+9. Reference links: download with `tools/fetch_reference.py`, watch before scripting, study only.
 
 ## Secrets
 

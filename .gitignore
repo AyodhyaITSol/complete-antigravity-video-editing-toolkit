@@ -18,3 +18,13 @@ clips/
 *.mp3
 !examples/**/*.wav
 .DS_Store
+
+# Final deliverables: output/ is the place for every final video/file (contents not committed)
+output/*
+!output/.gitkeep
+# Downloaded reference videos (study only) and login/session/cookie files - never commit
+references/
+session-*
+*.session
+cookies.txt
+*cookies*.txt

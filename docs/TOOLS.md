@@ -17,6 +17,8 @@
 | Captions | `python tools/captions.py script.json work/voice work/segs.json --out src/data/captions.json` |
 | Auto-clip | `python tools/autoclip.py long.mp4 --out clips --n 5 --lang hi` (or repos/openshorts) |
 | yt-dlp | `yt-dlp -f "bv*+ba/b" URL` (only for content you have rights to, or as a private reference) |
+| Reference download (YouTube / Instagram) | `python tools/fetch_reference.py "<URL>"` -> `references/<platform>-<id>/` with video, `audio.wav`, `frames/`, `frames.jpg`. YouTube via yt-dlp; Instagram via Instaloader, yt-dlp fallback. Options: `--out`, `--frames N`, `--no-audio`, `--login <user>` (own saved Instaloader session), `--cookies <cookies.txt>` |
+| Instaloader | `instaloader -- -<SHORTCODE>` (single reel/post; creates a folder named `-<SHORTCODE>`), `pip install instaloader` (installed by setup.sh via requirements/core.txt) |
 | Film grain | `python tools/grain.py public/img` |
 | Openverse music/SFX | `curl "https://api.openverse.org/v1/audio/?q=flute&license_type=commercial&page_size=5"` |
 | Contact sheet QA | `ffmpeg -i out.mp4 -vf "fps=1,scale=270:-1,tile=6x3" -frames:v 1 sheet.png` |
